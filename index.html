@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Residency System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="resident">
+
+  <header class="topbar">
+    <h1>Barangay Residency System</h1>
+  </header>
+
+  <main>
+    <!-- Login / Register -->
+    <section id="auth-view" class="auth-wrap">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Log in</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="login-form">
+          <div class="full">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" required>
+          </div>
+          <div class="full" style="margin-top:12px">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" required>
+          </div>
+          <div style="margin-top:16px"><button class="btn" type="submit">Log in</button></div>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="row">
+            <div class="full">
+              <label for="full_name">Full name</label>
+              <input id="full_name" name="full_name" required>
+            </div>
+            <div>
+              <label for="reg-email">Email</label>
+              <input id="reg-email" name="email" type="email" required>
+            </div>
+            <div>
+              <label for="reg-password">Password (min. 8 characters)</label>
+              <input id="reg-password" name="password" type="password" minlength="8" required>
+            </div>
+            <div>
+              <label for="birthdate">Birthdate</label>
+              <input id="birthdate" name="birthdate" type="date" required>
+            </div>
+            <div>
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">-- Select --</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="contact_no">Contact number</label>
+              <input id="contact_no" name="contact_no">
+            </div>
+            <div>
+              <label for="years_of_residence">Years of residence</label>
+              <input id="years_of_residence" name="years_of_residence" type="number" min="0" value="0">
+            </div>
+            <div class="full">
+              <label for="address">Address (house no., street, purok)</label>
+              <input id="address" name="address" required>
+            </div>
+          </div>
+          <div style="margin-top:16px"><button class="btn" type="submit">Create account</button></div>
+        </form>
+
+        <p id="auth-message" class="message"></p>
+      </div>
+    </section>
+
+    <!-- Resident dashboard -->
+    <section id="dash-view" class="hidden">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <h2 id="welcome" style="margin:0">Welcome</h2>
+        <button id="logout-btn" class="btn small secondary">Log out</button>
+      </div>
+
+      <div class="card">
+        <h2>Request a certificate</h2>
+        <form id="request-form">
+          <div class="row">
+            <div>
+              <label for="certificate_type_id">Certificate type</label>
+              <select id="certificate_type_id" name="certificate_type_id" required></select>
+            </div>
+            <div class="full">
+              <label for="purpose">Purpose</label>
+              <input id="purpose" name="purpose" placeholder="e.g. Employment, scholarship, bank requirement" maxlength="255" required>
+            </div>
+          </div>
+          <div style="margin-top:16px"><button class="btn" type="submit">Submit request</button></div>
+        </form>
+        <p id="request-message" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h2>My requests</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Reference</th><th>Certificate</th><th>Purpose</th><th>Status</th><th>Filed</th></tr>
+            </thead>
+            <tbody id="my-requests-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

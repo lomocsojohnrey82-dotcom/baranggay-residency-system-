@@ -1,0 +1,68 @@
+### Base: http://localhost/barangay-residency-system/php/api.php
+### Works with the VS Code "REST Client" extension. Run each block in order.
+### Session cookies are kept by the client between requests (use the same session).
+
+### 1. Register a resident
+POST http://localhost/barangay-residency-system/php/api.php?action=register
+Content-Type: application/json
+
+{
+  "full_name": "Juan Dela Cruz",
+  "email": "juan@example.com",
+  "password": "password123",
+  "birthdate": "1995-04-12",
+  "gender": "Male",
+  "contact_no": "09171234567",
+  "address": "Purok 3, Sample Street",
+  "years_of_residence": 8
+}
+
+### 2. Log in as resident
+POST http://localhost/barangay-residency-system/php/api.php?action=login
+Content-Type: application/json
+
+{ "email": "juan@example.com", "password": "password123" }
+
+### 3. Who am I?
+GET http://localhost/barangay-residency-system/php/api.php?action=me
+
+### 4. List certificate types
+GET http://localhost/barangay-residency-system/php/api.php?action=request_types
+
+### 5. Submit a certificate request
+POST http://localhost/barangay-residency-system/php/api.php?action=create_request
+Content-Type: application/json
+
+{ "certificate_type_id": 1, "purpose": "Employment requirement" }
+
+### 6. View my requests
+GET http://localhost/barangay-residency-system/php/api.php?action=my_requests
+
+### 7. Log out
+GET http://localhost/barangay-residency-system/php/api.php?action=logout
+
+### ---------- Admin (log in as an admin account first) ----------
+
+### 8. Admin login
+POST http://localhost/barangay-residency-system/php/api.php?action=login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "admin12345" }
+
+### 9. Dashboard stats
+GET http://localhost/barangay-residency-system/php/api.php?action=stats
+
+### 10. List pending requests
+GET http://localhost/barangay-residency-system/php/api.php?action=admin_requests&status=pending
+
+### 11. Approve a request
+POST http://localhost/barangay-residency-system/php/api.php?action=update_request
+Content-Type: application/json
+
+{ "id": 1, "status": "approved", "remarks": "Documents verified" }
+
+### 12. Mark as ready for pickup
+POST http://localhost/barangay-residency-system/php/api.php?action=update_request
+Content-Type: application/json
+
+{ "id": 1, "status": "ready", "remarks": "Claim at barangay hall" }

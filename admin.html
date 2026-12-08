@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Admin | Residency System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+  <header class="topbar">
+    <h1>Barangay Admin Panel</h1>
+    <div>
+      <span id="admin-name"></span>
+      <button id="logout-btn" class="btn small secondary" style="margin-left:12px">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Admin login -->
+    <section id="admin-login" class="auth-wrap hidden">
+      <div class="card">
+        <h2>Staff login</h2>
+        <form id="admin-login-form">
+          <div class="full">
+            <label for="a-email">Email</label>
+            <input id="a-email" name="email" type="email" required>
+          </div>
+          <div class="full" style="margin-top:12px">
+            <label for="a-password">Password</label>
+            <input id="a-password" name="password" type="password" required>
+          </div>
+          <div style="margin-top:16px"><button class="btn" type="submit">Log in</button></div>
+        </form>
+        <p id="admin-login-message" class="message"></p>
+      </div>
+    </section>
+
+    <!-- Admin panel -->
+    <section id="admin-panel" class="hidden">
+      <div class="stats" id="stats" style="margin-bottom:24px"></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="margin:0;margin-right:auto">Certificate requests</h2>
+          <label for="status-filter" style="margin:0">Filter:</label>
+          <select id="status-filter">
+            <option value="">All</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="ready">Ready</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <p id="admin-message" class="message"></p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference / Filed</th>
+                <th>Resident</th>
+                <th>Certificate / Purpose</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="admin-requests-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
